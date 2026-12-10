@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div id="chat-div">
+    <p>This is a live chat</p>
+</div>
+<div id="text.box">
+    <input type=text></input>
+</div>
+
+<script>
+    const sock = new WebSocket('ws://localhost:8000/liveChat/${userID}');
+
+    sock.onmessage = function(e) {
+        const container = document.getElementById("chat-div");
+        container.insertAdjacentHTML("beforeend", e.data);
+    };
+
+    function sendMessage(e) {
+        e.preventDefault();
+        const message = document.getElementById("text-box");
+        sock.send(message.value);
+        message.value = "";
+    };
+</script>
+
+{% endblock %}
