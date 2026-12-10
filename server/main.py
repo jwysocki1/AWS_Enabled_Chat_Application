@@ -39,7 +39,7 @@ async def deleteMessage(request: Request):
     return
 
 @app.websocket("/liveChat/{userID}")
-async def chat_websocket(websocket: WebSocket):
+async def chat_websocket(websocket: WebSocket, userID: str):
     await websocket.accept()
     curr_users[userID] = websocket
     try:
@@ -49,3 +49,4 @@ async def chat_websocket(websocket: WebSocket):
             await websocket.send_text("<p>from server</p>")
     except WebSocketDisconnect:
         print("Disconnected")
+        del curr_users[userID]
