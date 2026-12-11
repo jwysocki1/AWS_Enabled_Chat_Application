@@ -5,23 +5,32 @@
     <p>This is a live chat</p>
 </div>
 <div id="text.box">
-    <input type=text></input>
+    <form id="message-box">
+        <input type=text id="chatInput"></input>
+        <button type="submit">Send</button>
+    </form>
 </div>
 
 <script>
-    const sock = new WebSocket('ws://localhost:8000/liveChat/${userID}');
+    const sock = new WebSocket('ws://localhost:8000/liveChat/${ {{userID}} }');
 
     sock.onmessage = function(e) {
         const container = document.getElementById("chat-div");
         container.insertAdjacentHTML("beforeend", e.data);
     };
 
-    function sendMessage(e) {
+    const messageForm = document.getElementById("message-box");
+    const chatMessage = document.getElementById("chatInput");
+
+    messageForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const message = document.getElementById("text-box");
-        sock.send(message.value);
-        message.value = "";
-    };
+
+        if (sock.readyState == WebSocket.OPEN && chatMessage.value.trim() != '') {
+            sock.send(chatMessage.value);
+
+            messageForm.reset();
+        }
+    });
 </script>
 
 {% endblock %}

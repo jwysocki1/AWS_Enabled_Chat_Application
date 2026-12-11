@@ -1,7 +1,8 @@
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect, Response, Form
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
+from typing import Annotated
 
 app = FastAPI()
 templates = Jinja2Templates(directory="templates")
@@ -13,6 +14,13 @@ async def index(request: Request):
         request=request,
         name="login.html"
     )
+
+@app.post('/', response_class=HTMLResponse)
+async def index(request: Request,
+            userID : Annotated[str, Form()],
+            password: Annotated[str, Form()]):
+    response.set_cookie(key='userID', value=userID)
+    return RedirectResponse(url="/chats")
 
 @app.get("/chats", response_class=HTMLResponse)
 async def getChats(request: Request):
@@ -34,7 +42,7 @@ async def sendMessage(request: Request):
     return
 
 @app.delete("/chatting/{messageID}", response_class=HTMLResponse)
-async def deleteMessage(request: Request):
+async def deleteMessage(request: Request, messageID : str):
     # do something
     return
 
@@ -45,6 +53,7 @@ async def chat_websocket(websocket: WebSocket, userID: str):
     try:
         while True:
             message = await websocket.receive_text()
+            print("Recieved Message")
 
             await websocket.send_text("<p>from server</p>")
     except WebSocketDisconnect:
