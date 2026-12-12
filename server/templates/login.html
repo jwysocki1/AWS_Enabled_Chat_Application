@@ -1,12 +1,21 @@
 {% extends "base.html" %}
 
+{% block title %}Login - Chat App{% endblock %}
+
 {% block body %}
 
-<div id="login-box">
-    <form>
-        <input type="text" id="userID"></input>
-        <input type="password" id="userPass"></input>
-        <button action="submit">Login</button>
+<div id="login-box" class="card">
+    <h2>Log In</h2>
+    <form method="post" action="/">
+        <div class="field">
+            <label for="userID">User ID</label>
+            <input type="text" id="userID" name="userID" required>
+        </div>
+        <div class="field">
+            <label for="userPass">Password</label>
+            <input type="password" id="userPass" name="password" required>
+        </div>
+        <button type="submit">Login</button>
     </form>
 </div>
 

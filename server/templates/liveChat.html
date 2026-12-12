@@ -1,12 +1,16 @@
 {% extends "base.html" %}
 
+{% block title %}Live Chat - Chat App{% endblock %}
+
 {% block body %}
+<h1>Live Chat</h1>
+
 <div id="chat-div">
     <p>This is a live chat</p>
 </div>
 <div id="text.box">
     <form id="message-box">
-        <input type=text id="chatInput"></input>
+        <input type="text" id="chatInput" placeholder="Type a message..." autocomplete="off">
         <button type="submit">Send</button>
     </form>
 </div>

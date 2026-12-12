@@ -1,13 +1,203 @@
 <!DOCTYPE html>
-
-{% block head %}
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chat App{% endblock %}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
+        body {
+            margin: 0;
+            font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+            background: #f5f5f5;
+            color: #111;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            background: #111;
+            color: #fff;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header .logo {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        header nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        header nav a:hover {
+            color: #fff;
+        }
+
+        /* Page */
+        main {
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+
+        h1, h2 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 24px;
+        }
+
+        .muted {
+            color: #777;
+        }
+
+        /* Form */
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 15px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            background: #fff;
+            color: #111;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #111;
+        }
+
+        button,
+        .button {
+            display: inline-block;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            background: #111;
+            color: #fff;
+            border: 1px solid #111;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover,
+        .button:hover {
+            background: #fff;
+            color: #111;
+        }
+
+        /* Login page */
+        #login-box {
+            max-width: 360px;
+            margin: 60px auto;
+        }
+
+        #login-box .field {
+            margin-bottom: 16px;
+        }
+
+        #login-box button {
+            width: 100%;
+        }
+
+        /* Chats list */
+        .chat-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .chat-list li {
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-list li:last-child {
+            border-bottom: none;
+        }
+
+        .chat-list a {
+            display: block;
+            padding: 14px 4px;
+            color: #111;
+            text-decoration: none;
+        }
+
+        .chat-list a:hover {
+            background: #f5f5f5;
+        }
+
+        /* Live chat */
+        #chat-div {
+            height: 60vh;
+            overflow-y: auto;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px 6px 0 0;
+            padding: 16px;
+        }
+
+        #chat-div p {
+            margin: 0 0 10px;
+            padding: 8px 12px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            word-wrap: break-word;
+        }
+
+        #message-box {
+            display: flex;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            padding: 12px;
+        }
+
+        #message-box input {
+            flex: 1;
+        }
+    </style>
 </head>
-{% endblock %}
-{% block body %}
-<body> 
+<body>
+    <header>
+        <a href="/" class="logo">Chat App</a>
+        <nav>
+            <a href="/chats">Chats</a>
+        </nav>
+    </header>
 
+    <main>
+        {% block body %}{% endblock %}
+    </main>
 </body>
-{% endblock %}
 </html>

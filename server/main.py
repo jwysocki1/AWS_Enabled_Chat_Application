@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from typing import Annotated
+from pathlib import Path
 
 app = FastAPI()
 templates = Jinja2Templates(directory="templates")
@@ -19,8 +20,9 @@ async def index(request: Request):
 async def index(request: Request,
             userID : Annotated[str, Form()],
             password: Annotated[str, Form()]):
-    response.set_cookie(key='userID', value=userID)
-    return RedirectResponse(url="/chats")
+    redirect = RedirectResponse(url="/chats", status_code=303)
+    redirect.set_cookie(key="userID", value=userID)
+    return redirect
 
 @app.get("/chats", response_class=HTMLResponse)
 async def getChats(request: Request):
@@ -53,7 +55,7 @@ async def chat_websocket(websocket: WebSocket, userID: str):
     try:
         while True:
             message = await websocket.receive_text()
-            print("Recieved Message")
+            print(message)
 
             await websocket.send_text("<p>from server</p>")
     except WebSocketDisconnect:
