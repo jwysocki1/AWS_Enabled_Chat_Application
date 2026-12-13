@@ -58,12 +58,13 @@ async def newChat(request: Request, userID: str, receiveUserID: Annotated[str, F
 
     allUserChats = chatTable.query(KeyConditionExpression=Key("userID").eq(userID))
     listOfUserChats = [allUserChats["chatID"] for i in allUserChats["Items"]]
+    print(listOfUserChats)
     if newChatID in listOfUserChats:
-        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}")
+        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}", status_code=303)
     else:
         chatTable.put_item(Item={"userID": userID, "chatID": newChatID})
         chatTable.put_item(Item={"userID": receiveUserID, "chatID": newChatID})
-        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}")
+        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}", status_code=303)
 
     return RedirectResponse(url=f"/chats/{userID}", status_code=303)
 
@@ -71,7 +72,7 @@ async def newChat(request: Request, userID: str, receiveUserID: Annotated[str, F
 async def getMessages(request: Request, userID: str, chatID: str):
     messageItems = messageTable.query(KeyConditionExpression=Key("chatID").eq(chatID))
     messages = messageItems["Items"]
-    
+
     return templates.TemplateResponse(
         request=request,
         name="liveChat.html",
@@ -98,4 +99,4 @@ async def chat_websocket(websocket: WebSocket, userID: str, chatID: str):
             await websocket.send_text("<p>from server</p>")
     except WebSocketDisconnect:
         print("Disconnected")
-        del curr_users[userID]
+        curr_users[chatID].pop(userID, None)
