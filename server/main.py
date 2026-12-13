@@ -12,8 +12,9 @@ dynamodb = boto3.resource('dynamodb', region_name="us-east-1")
 templates = Jinja2Templates(directory="templates")
 curr_users = {} # ID : WebSocket
 
-#table1 = dynamodb.Table('')
-#table2 = dynamodb.Table('')
+userTable = dynamodb.Table('Project_UserTable')
+chatTable = dynamodb.Table('Project_AllChats')
+messageTable = dynamodb.Table('Project_AllMessages')
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
@@ -32,7 +33,10 @@ async def index(request: Request,
 
 @app.get("/chats/{userID}", response_class=HTMLResponse)
 async def getChats(request: Request, userID : str):
-    print(userID)
+    
+    chats = chatTable.query(KeyConditionExpression=Key("userID").eq(userID))
+    print(chats["Items"], "step 1")
+
     return templates.TemplateResponse(
         request=request,
         name="chats.html",

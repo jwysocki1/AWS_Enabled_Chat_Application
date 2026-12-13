@@ -16,7 +16,7 @@
 </div>
 
 <script>
-    const sock = new WebSocket('ws://localhost:8000/liveChat/{{ UserID }}');
+    const sock = new WebSocket('ws://{{ request.headers.host }}/liveChat/{{ UserID }}');
 
     sock.onmessage = function(e) {
         const container = document.getElementById("chat-div");
