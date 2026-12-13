@@ -6,6 +6,9 @@ from typing import Annotated
 import boto3
 from boto3.dynamodb.conditions import Key
 import json
+import uuid
+import html
+from datetime import datetime, timezone
 
 app = FastAPI()
 dynamodb = boto3.resource('dynamodb', region_name="us-east-1")
@@ -103,7 +106,7 @@ async def chat_websocket(websocket: WebSocket, userID: str, chatID: str):
                 "senderID": sender,
                 "message" : message
             })
-            
+
             messageWithHTML = f"<p><strong>{html.excape(sender)}:</strong> {html.escape(message)}</p>"
 
             for otherWebsocket in curr_users.get(chatID, {}).values():
