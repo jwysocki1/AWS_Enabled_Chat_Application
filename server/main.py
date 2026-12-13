@@ -90,17 +90,24 @@ async def chat_websocket(websocket: WebSocket, userID: str, chatID: str):
     await websocket.accept()
     curr_users.setdefault(chatID, {})[userID] = websocket
 
-    
-
-
     try:
         while True:
             data = json.loads(await websocket.receive_text())
             sender = data["userID"]
             message = data["message"]
-            print(message)
 
+            now = datetime.now(timezone.utc).isoformat()
+            messageTable.put_item(Item={
+                "chatID": chatID,
+                "sentAt": f"{now}#{uuid.uuid4().hex[:8]}",
+                "senderID": sender,
+                "message" : message
+            })
             
+            messageWithHTML = f"<p><strong>{html.excape(sender)}:</strong> {html.escape(message)}</p>"
+
+            for otherWebsocket in curr_users.get(chatID, {}).values():
+                await otherWebsocket.send_text(messageWithHTML)
 
             await websocket.send_text("<p>from server</p>")
     except WebSocketDisconnect:
