@@ -1,14 +1,27 @@
 {% extends "base.html" %}
 
-{% block title %}Chats - Chat App{% endblock %}
+{% block title %}Chats - Live Chat App{% endblock %}
 
 {% block body %}
+
+<h1>Welcome {{ UserID }}</h1>
+
+<div class="card new-chat">
+    <h2>New Chat</h2>
+    <form method="post" action="/chats/{{ UserID }}">
+        <label for="otherUserID">User ID</label>
+        <div class="new-chat-row">
+            <input type="text" id="receiveUserID" name="receiveUserID" placeholder="Enter a user ID..." required>
+            <button type="submit">Create Chat</button>
+        </div>
+    </form>
+</div>
 
 <h1>Your Chats</h1>
 
 <div class="card">
     <ul class="chat-list">
-        <li><a href="/chatting">Live Chat</a></li>
+        <li><a href="/chatting/{{ UserID }}">Live Chat</a></li>
     </ul>
 </div>
 

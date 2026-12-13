@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Live Chat - Chat App{% endblock %}
+{% block title %}Live Chat - Live Chat App{% endblock %}
 
 {% block body %}
-<h1>Live Chat</h1>
+<h1>Live Chat - {{ UserID }}</h1>
 
 <div id="chat-div">
     <p>This is a live chat</p>
@@ -16,7 +16,7 @@
 </div>
 
 <script>
-    const sock = new WebSocket('ws://localhost:8000/liveChat/${ {{userID}} }');
+    const sock = new WebSocket('ws://localhost:8000/liveChat/{{ UserID }}');
 
     sock.onmessage = function(e) {
         const container = document.getElementById("chat-div");
@@ -30,7 +30,10 @@
         e.preventDefault();
 
         if (sock.readyState == WebSocket.OPEN && chatMessage.value.trim() != '') {
-            sock.send(chatMessage.value);
+            sock.send(JSON.stringify({
+                userID: {{ UserID | tojson }},
+                message: chatMessage.value
+            }));
 
             messageForm.reset();
         }
