@@ -111,8 +111,7 @@ async def chat_websocket(websocket: WebSocket, userID: str, chatID: str):
 
             for otherWebsocket in curr_users.get(chatID, {}).values():
                 await otherWebsocket.send_text(messageWithHTML)
-
-            await websocket.send_text("<p>from server</p>")
+                
     except WebSocketDisconnect:
         print("Disconnected")
         curr_users[chatID].pop(userID, None)

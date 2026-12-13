@@ -7,7 +7,7 @@
 
 <div id="chat-div">
     {% for msg in Messages %}
-        <p><strong>{{ msg.senderID }}:</strong> {{ msg.text }}</p>
+        <p><strong>{{ msg.senderID }}:</strong> {{ msg.message }}</p>
     {% else %}
         <p class="muted">No messages yet.</p>
     {% endfor %}
