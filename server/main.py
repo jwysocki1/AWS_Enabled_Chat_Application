@@ -40,7 +40,7 @@ async def getChats(request: Request, userID : str):
     chatIDs = []
     for item in chats["Items"]:
         otherUser = item["chatID"].split("-")[1]
-        chatIDs.add([item['chatID'], otherUser])
+        chatIDs.append([item['chatID'], otherUser])
 
     return templates.TemplateResponse(
         request=request,
