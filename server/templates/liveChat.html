@@ -6,7 +6,13 @@
 <h1>Live Chat - {{ UserID }}</h1>
 
 <div id="chat-div">
-    <p>This is a live chat</p>
+    <div id="chat-div">
+    {% for msg in Messages %}
+        <p><strong>{{ msg.senderID }}:</strong> {{ msg.text }}</p>
+    {% else %}
+        <p class="muted">No messages yet.</p>
+    {% endfor %}
+</div>
 </div>
 <div id="text.box">
     <form id="message-box">
@@ -16,7 +22,7 @@
 </div>
 
 <script>
-    const sock = new WebSocket('ws://{{ request.headers.host }}/liveChat/{{ UserID }}');
+    const sock = new WebSocket('ws://{{ request.headers.host }}/liveChat/{{ UserID }}/{{ ChatID }}');
 
     sock.onmessage = function(e) {
         const container = document.getElementById("chat-div");

@@ -39,7 +39,11 @@ async def getChats(request: Request, userID : str):
 
     chatIDs = []
     for item in chats["Items"]:
-        otherUser = item["chatID"].split("-")[1]
+        otherUser = item["chatID"].split("-")
+        if otherUser[0] == userID:
+            otherUser = otherUser[1]
+        else:
+            otherUser = otherUser[0]
         chatIDs.append([item['chatID'], otherUser])
 
     return templates.TemplateResponse(
@@ -50,20 +54,38 @@ async def getChats(request: Request, userID : str):
 
 @app.post("/chats/{userID}", response_class=HTMLResponse)
 async def newChat(request: Request, userID: str, receiveUserID: Annotated[str, Form()]):
+    newChatID = "-".join(sorted([userID, receiveUserID]))
+
+    allUserChats = chatTable.query(KeyConditionExpression=Key("userID").eq(userID))
+    listOfUserChats = [allUserChats["chatID"] for i in allUserChats["Items"]]
+    if newChatID in listOfUserChats:
+        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}")
+    else:
+        chatTable.put_item(Item={"userID": userID, "chatID": newChatID})
+        chatTable.put_item(Item={"userID": receiveUserID, "chatID": newChatID})
+        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}")
+
     return RedirectResponse(url=f"/chats/{userID}", status_code=303)
 
 @app.get("/chatting/{userID}/{chatID}", response_class=HTMLResponse)
 async def getMessages(request: Request, userID: str, chatID: str):
+    messageItems = messageTable.query(KeyConditionExpression=Key("chatID").eq(chatID))
+    messages = messageItems["Items"]
+    
     return templates.TemplateResponse(
         request=request,
         name="liveChat.html",
-        context={"UserID":userID, "ChatID":chatID}
+        context={"UserID":userID, "ChatID":chatID, "Messages":messages}
     )
 
 @app.websocket("/liveChat/{userID}/{chatID}")
-async def chat_websocket(websocket: WebSocket, userID: str):
+async def chat_websocket(websocket: WebSocket, userID: str, chatID: str):
     await websocket.accept()
-    curr_users[userID] = websocket
+    curr_users.setdefault(chatID, {})[userID] = websocket
+
+    
+
+
     try:
         while True:
             data = json.loads(await websocket.receive_text())

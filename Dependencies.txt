@@ -1,4 +1,5 @@
-fastapi
-uvicorn
-aioboto3
-pydantic-settings
+fastapi[standard]
+uvicorn[standard]
+jinja2
+python-multipart
+boto3

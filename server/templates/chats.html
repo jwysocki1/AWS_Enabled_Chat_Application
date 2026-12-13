@@ -22,7 +22,7 @@
 <div class="card">
     <ul class="chat-list">
         {% for id in IDs %}
-        <li><a href="/chatting/{{ id[0] }}">Chat with {{ id[1] }}</a></li>
+        <li><a href="/chatting/{{ UserID }}/{{ id[0] }}">Chat with {{ id[1] }}</a></li>
         {% endfor %}
     </ul>
 </div>
