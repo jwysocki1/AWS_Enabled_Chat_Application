@@ -60,12 +60,16 @@ async def newChat(request: Request, userID: str, receiveUserID: Annotated[str, F
     print(allUserChats)
     listOfUserChats = allUserChats["Items"]
     print(listOfUserChats)
-    if newChatID in listOfUserChats:
-        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}", status_code=303)
+    isUser = userTable.query(KeyConditionExpression=Key("userID").eq(receiveUserID))
+    if isUser:
+        if newChatID in listOfUserChats:
+            return RedirectResponse(url=f"/chatting/{userID}/{newChatID}", status_code=303)
+        else:
+            chatTable.put_item(Item={"userID": userID, "chatID": newChatID})
+            chatTable.put_item(Item={"userID": receiveUserID, "chatID": newChatID})
+            return RedirectResponse(url=f"/chatting/{userID}/{newChatID}", status_code=303)
     else:
-        chatTable.put_item(Item={"userID": userID, "chatID": newChatID})
-        chatTable.put_item(Item={"userID": receiveUserID, "chatID": newChatID})
-        return RedirectResponse(url=f"/chatting/{userID}/{newChatID}", status_code=303)
+        print("User does not exist.")
 
     return RedirectResponse(url=f"/chats/{userID}", status_code=303)
 
