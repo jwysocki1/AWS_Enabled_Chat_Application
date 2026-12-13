@@ -155,7 +155,7 @@
             background: #f5f5f5;
         }
 
-        /* ---------- New chat form ---------- */
+        /* New chat form */
         .new-chat {
             margin-bottom: 32px;
         }
@@ -206,7 +206,9 @@
     <header>
         <a href="/" class="logo">Chat App</a>
         <nav>
-            <a href="/chats">Chats</a>
+            {% if UserID %}
+            <a href="/chats/{{ UserID }}">Chats</a>
+            {% endif %}
         </nav>
     </header>
 
