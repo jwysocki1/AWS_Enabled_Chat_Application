@@ -61,6 +61,7 @@ async def newChat(request: Request, userID: str, receiveUserID: Annotated[str, F
     listOfUserChats = allUserChats["Items"]
     print(listOfUserChats)
     isUser = userTable.query(KeyConditionExpression=Key("UserID").eq(receiveUserID))
+    print(isUser)
     if isUser:
         if newChatID in listOfUserChats:
             return RedirectResponse(url=f"/chatting/{userID}/{newChatID}", status_code=303)
