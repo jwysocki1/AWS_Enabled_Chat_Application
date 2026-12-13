@@ -37,10 +37,15 @@ async def getChats(request: Request, userID : str):
     chats = chatTable.query(KeyConditionExpression=Key("userID").eq(userID))
     print(chats["Items"], "step 1")
 
+    chatIDs = []
+    for item in chats["Items"]:
+        otherUser = item["chatID"].split("-")[1]
+        chatIDs.add([item['chatID'], otherUser])
+
     return templates.TemplateResponse(
         request=request,
         name="chats.html",
-        context={"UserID":userID}
+        context={"UserID":userID, "IDs": chatIDs}
     )
 
 @app.post("/chats/{userID}", response_class=HTMLResponse)
