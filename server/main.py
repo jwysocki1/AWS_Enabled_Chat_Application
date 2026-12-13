@@ -107,7 +107,7 @@ async def chat_websocket(websocket: WebSocket, userID: str, chatID: str):
                 "message" : message
             })
 
-            messageWithHTML = f"<p><strong>{html.excape(sender)}:</strong> {html.escape(message)}</p>"
+            messageWithHTML = f"<p><strong>{html.escape(sender)}:</strong> {html.escape(message)}</p>"
 
             for otherWebsocket in curr_users.get(chatID, {}).values():
                 await otherWebsocket.send_text(messageWithHTML)
